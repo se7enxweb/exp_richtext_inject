@@ -1,0 +1,45 @@
+{
+    "name": "se7enxweb/exp_richtext_inject",
+    "description": "Exponential Rich Text Inject: place blocks (newsletter sign-up, related articles, ad slots, any rendered template) between the paragraphs of rich text at the template level, safely with DOM, without editors touching the body.",
+    "type": "exponential-extension",
+    "version": "1.0.0",
+    "keywords": [
+        "Exponential",
+        "extension",
+        "rich text",
+        "ezxmltext",
+        "template operator",
+        "content injection",
+        "newsletter",
+        "ads",
+        "related content"
+    ],
+    "homepage": "https://github.com/se7enxweb/exp_richtext_inject",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/se7enxweb/exp_richtext_inject/issues",
+        "source": "https://github.com/se7enxweb/exp_richtext_inject",
+        "docs": "https://github.com/se7enxweb/exp_richtext_inject/tree/main/doc",
+        "security": "https://github.com/se7enxweb/exp_richtext_inject/blob/main/SECURITY.md"
+    },
+    "require": {
+        "php": ">=7.4",
+        "ext-dom": "*",
+        "ext-libxml": "*",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "suggest": {
+        "ext-mbstring": "Faster character counting of paragraph text"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "exp_richtext_inject",
+        "ezpublish-legacy-extension-name": "exp_richtext_inject"
+    }
+}

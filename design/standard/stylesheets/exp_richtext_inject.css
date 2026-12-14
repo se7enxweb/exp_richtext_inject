@@ -1,0 +1,96 @@
+/*
+ * exp_richtext_inject: the wrapper of an inserted block (.exp-inject) and the preview page (.exp-inject-preview).
+ * Themed through the --exp-inject-* custom properties; the defaults follow the admin4 tokens where they exist and
+ * have their own light and dark values otherwise.
+ *
+ * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; GNU General Public License v2.0 (or any later version)
+ */
+:root {
+    --exp-inject-bg: var(--a4-surface, #f4f6f8);
+    --exp-inject-fg: var(--a4-ink, #1f2933);
+    --exp-inject-muted: var(--a4-muted, #52606d);
+    --exp-inject-border: var(--a4-line, #d3dae1);
+    --exp-inject-accent: var(--a4-accent, #1d5fa8);
+    --exp-inject-accent-fg: var(--a4-on-accent, #ffffff);
+    --exp-inject-radius: var(--a4-radius, 6px);
+    --exp-inject-gap: 1rem;
+    --exp-inject-mark: #b45309;
+}
+/* dark: the admin4 dark theme; a site with its own dark mode sets the --exp-inject-* properties there */
+html[data-a4-theme="dark"] {
+    --exp-inject-bg: var(--a4-surface, #1c2430);
+    --exp-inject-fg: var(--a4-ink, #e4e7eb);
+    --exp-inject-muted: var(--a4-muted, #a7b1bc);
+    --exp-inject-border: var(--a4-line, #3a4656);
+    --exp-inject-accent: var(--a4-accent, #6aa7ea);
+    --exp-inject-accent-fg: var(--a4-on-accent, #0b1320);
+    --exp-inject-mark: #f0a24a;
+}
+
+/* the inserted block */
+.exp-inject {
+    margin-block: var(--exp-inject-gap);
+    padding: var(--exp-inject-gap);
+    border: 1px solid var(--exp-inject-border);
+    border-inline-start: 4px solid var(--exp-inject-accent);
+    border-radius: var(--exp-inject-radius);
+    background: var(--exp-inject-bg);
+    color: var(--exp-inject-fg);
+}
+.exp-inject > :first-child { margin-block-start: 0; }
+.exp-inject > :last-child { margin-block-end: 0; }
+.exp-inject__title { font-weight: 700; margin-block: 0 0.25rem; }
+.exp-inject__text { color: var(--exp-inject-muted); margin-block: 0 0.75rem; }
+.exp-inject__list { margin: 0; padding-inline-start: 1.25rem; }
+.exp-inject__button {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--exp-inject-radius);
+    background: var(--exp-inject-accent);
+    color: var(--exp-inject-accent-fg);
+    text-decoration: none;
+    font-weight: 600;
+}
+.exp-inject__button:hover, .exp-inject__button:focus-visible { text-decoration: underline; }
+.exp-inject__label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--exp-inject-muted);
+}
+.exp-inject__slot { min-block-size: 90px; }
+.exp-inject--ad_slot { border-inline-start-width: 1px; }
+
+/* the preview page */
+.exp-inject-preview { color: var(--exp-inject-fg); max-inline-size: 72rem; }
+.exp-inject-preview__heading { margin-block-end: 0.5rem; }
+.exp-inject-preview__intro { color: var(--exp-inject-muted); }
+.exp-inject-preview__choices { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-block: 0.75rem; }
+.exp-inject-preview__choices-label { font-weight: 600; margin-inline-end: 0.25rem; }
+.exp-inject-preview__choice {
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--exp-inject-border);
+    border-radius: 999px;
+    color: var(--exp-inject-fg);
+    text-decoration: none;
+}
+.exp-inject-preview__choice.is-current { background: var(--exp-inject-accent); border-color: var(--exp-inject-accent); color: var(--exp-inject-accent-fg); }
+.exp-inject-preview__summary { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-block: 1rem; }
+.exp-inject-preview__summary dt { font-size: 0.8rem; color: var(--exp-inject-muted); }
+.exp-inject-preview__summary dd { margin: 0; font-weight: 600; }
+.exp-inject-preview__mode { padding: 0.1rem 0.5rem; border-radius: var(--exp-inject-radius); border: 1px solid var(--exp-inject-border); }
+.exp-inject-preview__mode--inline { border-color: var(--exp-inject-accent); }
+.exp-inject-preview__notice { padding: var(--exp-inject-gap); border: 1px solid var(--exp-inject-border); border-radius: var(--exp-inject-radius); }
+.exp-inject-preview__scroll { overflow-x: auto; }
+.exp-inject-preview__table { border-collapse: collapse; inline-size: 100%; font-size: 0.9rem; }
+.exp-inject-preview__table th,
+.exp-inject-preview__table td { text-align: start; padding: 0.35rem 0.6rem; border-block-end: 1px solid var(--exp-inject-border); vertical-align: top; }
+.exp-inject-preview__table tr.is-inserted td { border-block-end: 3px solid var(--exp-inject-mark); }
+.exp-inject-preview__body {
+    padding: var(--exp-inject-gap);
+    border: 1px solid var(--exp-inject-border);
+    border-radius: var(--exp-inject-radius);
+    max-inline-size: 46rem;
+}
+.exp-inject-preview__body .exp-inject { outline: 2px dashed var(--exp-inject-mark); outline-offset: 3px; }
