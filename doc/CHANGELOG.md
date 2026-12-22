@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+Updated: the preview view answers GET and HEAD only, other methods get 405 Method Not Allowed. The operator's
+description names the block template variables the code sets ($index, $preset, $name, $node).
+
 ## 1.0.0
 
 Added: template operator `exp_inject` that places blocks between the top-level paragraphs of rendered rich text,

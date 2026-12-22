@@ -2,7 +2,7 @@
     "name": "se7enxweb/exp_richtext_inject",
     "description": "Exponential Rich Text Inject: place blocks (newsletter sign-up, related articles, ad slots, any rendered template) between the paragraphs of rich text at the template level, safely with DOM, without editors touching the body.",
     "type": "exponential-extension",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": [
         "Exponential",
         "extension",
