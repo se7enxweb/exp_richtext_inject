@@ -10,7 +10,7 @@
  *
  * The options are described in settings/exp_richtext_inject.ini.append.php. A block comes from 'html' (a string,
  * or an array used one after the other) or from 'template' (a design: template rendered once per placed block, with
- * $index, $preset, $node and $html set).
+ * $index, $preset, $name and $node set; see renderer()).
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)

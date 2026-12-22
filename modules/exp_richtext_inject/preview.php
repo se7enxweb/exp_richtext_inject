@@ -1,8 +1,8 @@
 <?php
 /**
  * exp_richtext_inject/preview: shows an object's rich text with the blocks of one preset placed, and the plan
- * (which top-level blocks count as paragraphs, and why the others do not). Read only, GET only, needs the policy
- * exp_richtext_inject/preview and read access to the node.
+ * (which top-level blocks count as paragraphs, and why the others do not). Read only, GET (and HEAD) only: other
+ * methods get 405 Method Not Allowed. Needs the policy exp_richtext_inject/preview and read access to the node.
  *
  * URL: /exp_richtext_inject/preview/<NodeID>/(preset)/<name>/(attribute)/<identifier>
  *
@@ -17,6 +17,21 @@ if ( !class_exists( 'expRichTextInjector', true ) )
     require_once __DIR__ . '/../../classes/exprichtextinjector.php';
 
 $Module = $Params['Module'];
+
+// read only: a view that changes nothing answers GET (and HEAD) and refuses every other method
+$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( (string)$_SERVER['REQUEST_METHOD'] ) : 'GET';
+if ( $method !== 'GET' && $method !== 'HEAD' )
+{
+    if ( !headers_sent() )
+    {
+        header( 'HTTP/1.1 405 Method Not Allowed' );
+        header( 'Allow: GET, HEAD' );
+        header( 'Content-Type: text/plain; charset=utf-8' );
+    }
+    echo "Method Not Allowed\n";
+    eZExecution::cleanExit();
+}
+
 $nodeId = (int)$Params['NodeID'];
 $userParameters = isset( $Params['UserParameters'] ) && is_array( $Params['UserParameters'] ) ? $Params['UserParameters'] : array();
 
